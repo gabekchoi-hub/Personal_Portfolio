@@ -3,15 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
 <title>MASS Senior Project</title>
 <meta name="description" content="MASS, the Modular Acoustic Suppression System: a senior design project for the NASA Human Lander Challenge by Gabriel Choi and team at Cal Poly SLO.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e4572e'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Georgia,serif'%3EGC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='0' fill='%23e4572e'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Georgia,serif'%3EGC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout: engineering-report page. Title block, stat strip, three-quarter timeline, schematic, test cards, file slots. */
 :root{--bg:#f4f1ea;--ink:#16181a;--mute:#5f6366;--line:#d9d4c8;--card:#ebe6db;--accent:#d9481f;--accent-ink:#b93d18;--grid:rgba(22,24,26,.045);--ok:#2f7d4f;
 --serif:'Instrument Serif',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1214;--ink:#eceae4;--mute:#9a9fa2;--line:#262b2e;--card:#171b1e;--accent:#ff7a50;--accent-ink:#ff7a50;--grid:rgba(255,255,255,.04);--ok:#5cc58a;color-scheme:dark}}
@@ -43,13 +41,9 @@ h1{font:400 clamp(40px,6vw,80px)/1 var(--serif);letter-spacing:-.02em;margin:22p
 .tb div{display:flex;justify-content:space-between;gap:14px;padding:10px 14px;border-bottom:1px solid var(--ink)}
 .tb div:last-child{border:0}.tb span{color:var(--mute);text-align:right}
 .tb div:first-child{background:var(--ink);color:var(--bg)}.tb div:first-child span{color:inherit;opacity:.7}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stat{padding:28px 20px;border-right:1px solid var(--line)}.stat:last-child{border:0}
 .num{white-space:nowrap;font:400 clamp(32px,4.2vw,52px)/1 var(--serif);color:var(--accent);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .num small{font-size:.48em;margin-left:.18em;letter-spacing:0}
-.stat p{margin:10px 0 0;color:var(--mute);font-size:14.5px;line-height:1.45}
 section{padding-block:80px;border-top:1px solid var(--line)}
-.stats+section,.stats-wrap+section{border-top:0}
 .sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:32px;flex-wrap:wrap}
 h2{font:400 clamp(34px,4.6vw,54px)/1.02 var(--serif);margin:0;letter-spacing:-.015em;text-wrap:balance}
 h3{font:400 26px/1.15 var(--serif);margin:0 0 10px}
@@ -103,13 +97,7 @@ svg .ac{fill:var(--accent)}
 .group{margin-bottom:44px}
 .group h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.slots.two{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
-.slot{border:1.5px dashed var(--mute);border-radius:4px;min-height:150px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;color:var(--mute);min-width:0;transition:border-color .2s,color .2s}
-.slot:hover{border-color:var(--accent);color:var(--ink)}
-.slot b{display:block;font:400 22px/1.15 var(--serif);color:var(--ink)}
-.slot.photo{aspect-ratio:4/3;min-height:0}
-.slot.feature{grid-row:span 2;aspect-ratio:auto;min-height:260px;border-color:var(--accent)}
-.slot.feature .mono:first-child{color:var(--accent-ink)}
+.slots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .shots figure{margin:0;min-width:0}
 .shots img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border:1px solid var(--line);background:#fff}
@@ -122,17 +110,17 @@ svg .ac{fill:var(--accent)}
 .file .meta{display:flex;flex-direction:column;gap:8px;min-width:0}
 .file b{font:400 22px/1.15 var(--serif)}
 .file .go{color:var(--accent-ink)}
-.featured.exp{grid-row:auto;aspect-ratio:4/3;min-height:0}.featured{position:relative;grid-row:span 2;min-height:260px;border:1px solid var(--accent);background:var(--card);overflow:hidden;min-width:0}
+.featured{position:relative;aspect-ratio:4/3;border:1px solid var(--accent);background:var(--card);overflow:hidden;min-width:0}
 .featured img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .featured .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
+.figrow{margin-top:40px}.figrow iframe{display:block;width:100%;max-width:760px;height:820px;border:0;background:transparent;color-scheme:normal}
 .foot{padding-block:56px 40px;border-top:1px solid var(--line)}
 .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mute)}
 @media(max-width:820px){
 .hero,.cols,.vs,.lists{grid-template-columns:1fr}
 .hero{padding-block:52px 40px}
-.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
 .tl{grid-template-columns:1fr}.tl>div{border-right:0;border-bottom:1px solid var(--line)}.tl>div:last-child{border:0}
-.parts,.tests,.slots,.slots.two{grid-template-columns:minmax(0,1fr)}.slots .featured{grid-row:auto;aspect-ratio:4/3;min-height:0}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{grid-template-columns:minmax(0,1fr)}.file{grid-template-columns:100px minmax(0,1fr)}
+.parts,.tests,.slots,.slots.two{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{grid-template-columns:minmax(0,1fr)}.file{grid-template-columns:100px minmax(0,1fr)}
 .navr a:not(:first-child){display:none}.navr{gap:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -145,7 +133,7 @@ svg .ac{fill:var(--accent)}
 <div>
 <p class="now">Senior design project for the <b>NASA Human Lander Challenge</b></p>
 <h1>MASS, the Modular Acoustic Suppression System.</h1>
-<p class="lead">A tunable membrane absorber that quiets low-frequency fan noise from life support equipment on the Artemis human lander. Six engineers, three quarters, one sponsor, and a NASA competition.</p>
+<p class="lead">A tunable membrane absorber that quiets low-frequency fan noise from life support equipment on the Artemis human lander. Six of us built it over three quarters for the NASA Human Lander Challenge.</p>
 <div class="awards"><span class="award mono">NASA HuLC, 1 of 12 teams, $9,000 award</span><span class="award mono">1st place, Senior Project Expo poster</span></div>
 </div>
 <div class="tb">
@@ -159,18 +147,11 @@ svg .ac{fill:var(--accent)}
 </div>
 </header>
 
-<div class="wrap stats-wrap"><div class="stats">
-<div class="stat"><div class="num">60–200<small>Hz</small></div><p>Target band for the absorber, where ECLSS fans hurt sleep and concentration</p></div>
-<div class="stat"><div class="num">0.205<small>m</small></div><p>Maximum cavity depth, cut from 0.305 m to save cabin space</p></div>
-<div class="stat"><div class="num">4.49<small>s</small></div><p>Average time for cavity pressure to equalize across five tests</p></div>
-<div class="stat"><div class="num">10.3<small>g</small></div><p>RMS random vibration survived on the shake table, 20–2000 Hz</p></div>
-</div></div>
-
 <section id="problem"><div class="wrap">
 <div class="sh"><h2>The problem</h2><span class="mono mute">Customer: NASA, Users: Artemis astronauts</span></div>
 <div class="cols">
 <div>
-<p>The environmental control and life support system (ECLSS) keeps astronauts alive, and it is loud. On a small lander, that noise hurts speech clarity and adds a steady stress load, and low frequencies in particular affect concentration and sleep.</p>
+<p>The environmental control and life support system (ECLSS) is loud. On a small lander, that noise hurts speech clarity and adds a steady stress load, and low frequencies in particular affect concentration and sleep.</p>
 <p>NASA crew acoustics guidance does not allow hearing protection as the way to comply, so the noise has to be controlled in the hardware. Our brief: suppress ECLSS noise inside the capsule without changing how the ECLSS works, and fit inside the lander.</p>
 <p class="mute">Missions run about 30 days at the Moon and up to 1,200 days at Mars, so the design also has to be durable and repairable by the crew.</p>
 </div>
@@ -184,7 +165,7 @@ svg .ac{fill:var(--accent)}
 </ul>
 </div></div></section>
 
-<section id="journey"><div class="wrap">
+<section id="timeline"><div class="wrap">
 <div class="sh"><h2>Three quarters</h2><span class="mono mute">Fall 2025 – Spring 2026</span></div>
 <div class="tl">
 <div><div class="q mono">Fall, Define and ideate</div><h3>Research to first concept</h3>
@@ -226,7 +207,7 @@ svg .ac{fill:var(--accent)}
 <div>
 <p>The membrane and the sealed air behind it form an acoustic spring. When sound at the right frequency hits the membrane, it resonates and dissipates the energy. A deeper cavity tunes the absorber lower, a shallower one tunes it higher.</p>
 <p>A microphone finds the loudest frequency in the room, and the controller moves a mounting plate to the matching depth. The controller is a finite state machine: initialize, sample, identify frequency, calculate depth, adjust, hold, and fault handling.</p>
-<div class="eq" role="img" aria-label="Resonant frequency f0 equals one over two pi times the square root of gamma P0 over membrane surface density times cavity depth">f₀ = 1/(2π), √( γP₀ / (mₛ, d) )</div>
+<div class="eq" role="img" aria-label="Resonant frequency f0 equals one over two pi, times the square root of gamma P0 divided by the product of membrane surface density and cavity depth">f₀ = (1/2π) √( γP₀ / (mₛ d) )</div>
 <p class="mute" style="font-size:15px;margin:0">γ is the ratio of specific heats of air, P₀ is ambient pressure, mₛ is the membrane's mass per area, and d is the cavity depth.</p>
 </div>
 <figure class="fig" style="margin:0">
@@ -261,6 +242,7 @@ svg .ac{fill:var(--accent)}
 <div><h4>Reverberation chamber</h4><p>A fluorosilicone accordion housing, thinner at the folds so it bends cleanly. A 13 mm orifice in the base plate lets cavity pressure equalize while the depth changes.</p></div>
 <div><h4>Control system</h4><p>Frequency sensor, controller, two linear actuators, and four linear rails. Feedforward control maps frequency to depth. Closed-loop feedback and FFT averaging are the planned upgrades.</p></div>
 </div>
+<div class="figrow"><p class="mute" style="max-width:40em">The model below is for illustration. Cavity depths come from the equations in our technical paper, but the absorption percentages and dB values are calculated, not measured. Move the pointer across it to change the fan tone.</p><iframe id="massfig" src="figures/mass-absorber.html" title="Interactive isometric model of the MASS tuned membrane absorber" loading="lazy"></iframe></div>
 </div></section>
 
 <section id="verification"><div class="wrap">
@@ -307,7 +289,6 @@ svg .ac{fill:var(--accent)}
 <p>I led the analytical modeling and design of the tunable membrane absorber, and worked on the sensor-integrated actuator and its testing. On the team's operations side, I kept the file organization and meeting notes.</p>
 <ul class="lists" style="display:block;padding-left:18px">
 <li style="margin-bottom:10px">Modeled the absorber to hit 60–200 Hz and cut the maximum cavity depth from 0.305 m to 0.205 m while keeping the target frequency coverage.</li>
-<li style="margin-bottom:10px">Designed and validated the actuator that swept 60–250 Hz, equalized pressure in 4.49 s, and survived simulated launch vibration at 10.3 g RMS.</li>
 <li>Co-authored and presented the NASA technical paper.</li>
 </ul>
 </div>
@@ -332,9 +313,6 @@ svg .ac{fill:var(--accent)}
 <div class="slots two">
 <a class="featured" href="files/Expo_Poster.pdf" target="_blank" rel="noopener"><img src="images/expo-poster.jpg" alt="The MASS project poster that won first place at the Senior Project Expo" width="2000" height="1500" loading="lazy"><span class="cap mono">1st place poster, Open PDF</span></a>
 <a class="featured exp" href="images/expo-team.jpg" target="_blank" rel="noopener"><img src="images/expo-team.jpg" alt="The MASS team in front of their prototype and poster at the Senior Project Expo" width="1400" height="1050" loading="lazy" style="object-fit:cover"><span class="cap mono">With the prototype at the Expo</span></a>
-<div class="slot photo"><span class="mono">Expo photo</span><span class="mono">To be added</span></div>
-<div class="slot photo"><span class="mono">Expo photo</span><span class="mono">To be added</span></div>
-<div class="slot photo"><span class="mono">Expo photo</span><span class="mono">To be added</span></div>
 </div>
 </div>
 
@@ -348,7 +326,6 @@ svg .ac{fill:var(--accent)}
 <div class="files">
 <a class="file" href="files/NASA_Technical_Paper.pdf" target="_blank" rel="noopener"><img src="images/thumb-paper.jpg" alt="Title page of the 2026 Human Lander Challenge technical paper" width="640" height="829" loading="lazy"><span class="meta"><span class="mono mute">PDF, 23 pages, 1.5 MB</span><b>Technical paper</b><span class="mono go">Open PDF</span></span></a>
 <a class="file" href="files/NASA_HuLC_Slides.pdf" target="_blank" rel="noopener"><img src="images/thumb-slides.jpg" alt="Title slide of the MASS competition presentation" width="800" height="450" loading="lazy"><span class="meta"><span class="mono mute">PDF, 39 slides, 6.0 MB</span><b>Slide show</b><span class="mono go">Open PDF</span></span></a>
-<div class="slot"><span class="mono">PDF or image</span><b>Competition poster</b><span class="mono">File to be added</span></div>
 </div>
 </div>
 </div></section>
@@ -359,7 +336,11 @@ svg .ac{fill:var(--accent)}
 var root=document.documentElement;
 try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
 function flip(){var cur=root.getAttribute('data-theme');var dark=cur?cur==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
-var n=dark?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}}
+var n=dark?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}syncFig()}
+var massfig=document.getElementById('massfig');
+function syncFig(){if(massfig&&massfig.contentWindow)massfig.contentWindow.postMessage({massTheme:root.getAttribute('data-theme')||'auto'},'*')}
+if(massfig)massfig.addEventListener('load',syncFig);
+addEventListener('message',function(e){if(massfig&&e.source===massfig.contentWindow&&e.data&&e.data.massHeight)massfig.style.height=Math.ceil(e.data.massHeight)+'px'});
 document.getElementById('theme').onclick=flip;
 document.addEventListener('keydown',function(e){if((e.key==='t'||e.key==='T')&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))flip()});
 </script>

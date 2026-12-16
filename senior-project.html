@@ -12,32 +12,33 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Layout: engineering-report page. Title block, stat strip, three-quarter timeline, schematic, test cards, file slots. */
-:root{--bg:#f4f1ea;--ink:#16181a;--mute:#5f6366;--line:#d9d4c8;--card:#ebe6db;--accent:#d9481f;--grid:rgba(22,24,26,.045);--ok:#2f7d4f;
+:root{--bg:#f4f1ea;--ink:#16181a;--mute:#5f6366;--line:#d9d4c8;--card:#ebe6db;--accent:#d9481f;--accent-ink:#b93d18;--grid:rgba(22,24,26,.045);--ok:#2f7d4f;
 --serif:'Instrument Serif',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1214;--ink:#eceae4;--mute:#9a9fa2;--line:#262b2e;--card:#171b1e;--accent:#ff7a50;--grid:rgba(255,255,255,.04);--ok:#5cc58a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1214;--ink:#eceae4;--mute:#9a9fa2;--line:#262b2e;--card:#171b1e;--accent:#ff7a50;--grid:rgba(255,255,255,.04);--ok:#5cc58a;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1214;--ink:#eceae4;--mute:#9a9fa2;--line:#262b2e;--card:#171b1e;--accent:#ff7a50;--accent-ink:#ff7a50;--grid:rgba(255,255,255,.04);--ok:#5cc58a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1214;--ink:#eceae4;--mute:#9a9fa2;--line:#262b2e;--card:#171b1e;--accent:#ff7a50;--accent-ink:#ff7a50;--grid:rgba(255,255,255,.04);--ok:#5cc58a;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
 background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.mono{font-family:var(--mono);font-size:12.5px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px;gap:16px}
 nav b{font:400 22px var(--serif)}
 .navr{display:flex;align-items:center;gap:20px}
-.navr a{color:var(--mute);transition:color .2s}.navr a:hover,.navr a:focus-visible{color:var(--accent)}
-#theme{background:none;border:1px solid var(--line);color:var(--ink);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px}
+.navr a{color:var(--mute);font-size:15px;transition:color .2s}.navr a:hover,.navr a:focus-visible{color:var(--accent)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0}
 #theme:hover,#theme:focus-visible{border-color:var(--accent)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .hero{padding-block:84px 56px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px;align-items:end}
 .hero>*{min-width:0}
 h1{font:400 clamp(40px,6vw,80px)/1 var(--serif);letter-spacing:-.02em;margin:22px 0;text-wrap:balance}
-h1 em{color:var(--accent)}
+.now{margin:0;color:var(--mute);font-size:15px}.now b{color:var(--ink);font-weight:500}
 .lead{color:var(--mute);font-size:clamp(17px,2vw,20px);max-width:34em;margin:0 0 22px}
 .awards{display:flex;flex-wrap:wrap;gap:10px}
-.award{border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:6px 14px}
+.award{border:1px solid currentColor;color:var(--accent-ink);border-radius:99px;padding:6px 14px}
 .tb{border:1.5px solid var(--ink);background:var(--bg);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
 .tb div{display:flex;justify-content:space-between;gap:14px;padding:10px 14px;border-bottom:1px solid var(--ink)}
 .tb div:last-child{border:0}.tb span{color:var(--mute);text-align:right}
@@ -61,7 +62,7 @@ p{margin:0 0 16px}
 .reqs span{color:var(--mute);text-align:right}
 .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
 .tl>div{padding:24px 22px;border-right:1px solid var(--line);min-width:0}.tl>div:last-child{border:0}
-.tl .q{color:var(--accent);margin-bottom:6px}
+.tl .q{color:var(--accent-ink);margin-bottom:6px}
 .tl h3{font-size:24px}
 .tl ul{margin:0;padding:0;list-style:none;font-size:15px;color:var(--mute)}
 .tl li{padding:9px 0;border-top:1px solid var(--line)}
@@ -70,7 +71,7 @@ p{margin:0 0 16px}
 .vs>div{padding:26px;border:1px solid var(--line);background:var(--card);min-width:0}
 .vs .tag{color:var(--mute)}
 .vs .new{border-color:var(--accent)}
-.vs .new .tag{color:var(--accent)}
+.vs .new .tag{color:var(--accent-ink)}
 .fig{border:1px solid var(--line);background:var(--card);padding:20px;overflow-x:auto}
 .fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
 .fig figcaption{margin-top:12px;color:var(--mute)}
@@ -84,7 +85,7 @@ svg .ac{fill:var(--accent)}
 .eq{font:400 clamp(20px,3vw,28px) var(--serif);padding:18px 22px;border-left:3px solid var(--accent);background:var(--card);margin:20px 0;overflow-x:auto;white-space:nowrap}
 .parts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
 .parts>div{border-top:1px solid var(--ink);padding-top:14px;min-width:0}
-.parts h4{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.parts h4{font:500 15px var(--sans);color:var(--ink);margin:0 0 8px}
 .parts p{font-size:15px;color:var(--mute);margin:0}
 .tests{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .test{border:1px solid var(--line);padding:24px;background:var(--card);min-width:0}
@@ -97,7 +98,7 @@ svg .ac{fill:var(--accent)}
 .lists ul{margin:0;padding-left:18px;color:var(--mute)}
 .lists li{margin-bottom:10px}.lists li b{color:var(--ink);font-weight:500}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips i{font:400 11.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border:1px solid var(--line);border-radius:3px;font-style:normal}
+.chips i{font:400 12px var(--mono);padding:4px 10px;border:1px solid var(--line);border-radius:3px;font-style:normal}
 .team{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;color:var(--mute);font-size:15px}
 .group{margin-bottom:44px}
 .group h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
@@ -108,7 +109,7 @@ svg .ac{fill:var(--accent)}
 .slot b{display:block;font:400 22px/1.15 var(--serif);color:var(--ink)}
 .slot.photo{aspect-ratio:4/3;min-height:0}
 .slot.feature{grid-row:span 2;aspect-ratio:auto;min-height:260px;border-color:var(--accent)}
-.slot.feature .mono:first-child{color:var(--accent)}
+.slot.feature .mono:first-child{color:var(--accent-ink)}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .shots figure{margin:0;min-width:0}
 .shots img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border:1px solid var(--line);background:#fff}
@@ -120,7 +121,7 @@ svg .ac{fill:var(--accent)}
 .file img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
 .file .meta{display:flex;flex-direction:column;gap:8px;min-width:0}
 .file b{font:400 22px/1.15 var(--serif)}
-.file .go{color:var(--accent)}
+.file .go{color:var(--accent-ink)}
 .featured.exp{grid-row:auto;aspect-ratio:4/3;min-height:0}.featured{position:relative;grid-row:span 2;min-height:260px;border:1px solid var(--accent);background:var(--card);overflow:hidden;min-width:0}
 .featured img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .featured .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
@@ -138,14 +139,14 @@ svg .ac{fill:var(--accent)}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Gabriel Choi</b><div class="navr mono"><a href="index.html">Portfolio</a><a href="#design">Design</a><a href="#verification">Testing</a><a href="#materials">Materials</a><button id="theme" aria-label="Toggle theme">◐</button></div></div></nav>
+<nav><div class="wrap"><b>Gabriel Choi</b><div class="navr"><a href="index.html">Portfolio</a><a href="#design">Design</a><a href="#verification">Testing</a><a href="#materials">Materials</a><button id="theme" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div></div></nav>
 
 <header class="wrap hero">
 <div>
-<span class="mono" style="color:var(--accent)">Senior design project · NASA Human Lander Challenge</span>
-<h1>MASS, the Modular Acoustic <em>Suppression</em> System.</h1>
+<p class="now">Senior design project for the <b>NASA Human Lander Challenge</b></p>
+<h1>MASS, the Modular Acoustic Suppression System.</h1>
 <p class="lead">A tunable membrane absorber that quiets low-frequency fan noise from life support equipment on the Artemis human lander. Six engineers, three quarters, one sponsor, and a NASA competition.</p>
-<div class="awards"><span class="award mono">NASA HuLC · 1 of 12 teams · $9,000 award</span><span class="award mono">1st place · Senior Project Expo poster</span></div>
+<div class="awards"><span class="award mono">NASA HuLC, 1 of 12 teams, $9,000 award</span><span class="award mono">1st place, Senior Project Expo poster</span></div>
 </div>
 <div class="tb">
 <div>Title block<span>Rev. FDR</span></div>
@@ -166,7 +167,7 @@ svg .ac{fill:var(--accent)}
 </div></div>
 
 <section id="problem"><div class="wrap">
-<div class="sh"><h2>The problem</h2><span class="mono mute">Customer: NASA · Users: Artemis astronauts</span></div>
+<div class="sh"><h2>The problem</h2><span class="mono mute">Customer: NASA, Users: Artemis astronauts</span></div>
 <div class="cols">
 <div>
 <p>The environmental control and life support system (ECLSS) keeps astronauts alive, and it is loud. On a small lander, that noise hurts speech clarity and adds a steady stress load, and low frequencies in particular affect concentration and sleep.</p>
@@ -186,20 +187,20 @@ svg .ac{fill:var(--accent)}
 <section id="journey"><div class="wrap">
 <div class="sh"><h2>Three quarters</h2><span class="mono mute">Fall 2025 – Spring 2026</span></div>
 <div class="tl">
-<div><div class="q mono">Fall · Define and ideate</div><h3>Research to first concept</h3>
+<div><div class="q mono">Fall, Define and ideate</div><h3>Research to first concept</h3>
 <ul>
 <li><b>Scope of Work, Oct 23</b>Problem statement, boundaries, existing solutions, annotated bibliography of 20+ sources</li>
 <li><b>Customer needs and specs</b>QFD house of quality, 11 measurable engineering specifications</li>
 <li><b>Ideation</b>Function tree, brainstorming, morphological matrix, weighted decision matrix</li>
 <li><b>PDR</b>Hinged, foldable acoustic panels selected</li>
 </ul></div>
-<div><div class="q mono">Winter · Redesign and plan</div><h3>Pivot to a tuned absorber</h3>
+<div><div class="q mono">Winter, Redesign and plan</div><h3>Pivot to a tuned absorber</h3>
 <ul>
 <li><b>Redesign</b>Further analysis found issues with the PDR concept. With sponsor support, the team changed direction</li>
 <li><b>CDR, Feb 11</b>CAD, acoustic calculations, manufacturing plan, drawings, hazard checklist, FMEA, budget</li>
 <li><b>NASA proposal, Mar 4</b>Written report and video submitted to the Human Lander Challenge</li>
 </ul></div>
-<div><div class="q mono">Spring · Build and verify</div><h3>Prototype and test</h3>
+<div><div class="q mono">Spring, Build and verify</div><h3>Prototype and test</h3>
 <ul>
 <li><b>Verification prototype</b>Built with resources on hand and tested May 19–22</li>
 <li><b>FDR, May 29</b>Final design review, report dated June 4</li>
@@ -211,10 +212,10 @@ svg .ac{fill:var(--accent)}
 <section id="evolution"><div class="wrap">
 <div class="sh"><h2>How the design changed</h2></div>
 <div class="vs">
-<div><div class="tag mono">Concept 1 · Preliminary design review</div><h3>Hinged foldable panels</h3>
+<div><div class="tag mono">Concept 1, Preliminary design review</div><h3>Hinged foldable panels</h3>
 <p class="mute" style="font-size:15.5px">Rhombus tiles hinged on every side, filled with damping foam. Fold the panels one way for high frequencies and another way for low ones. It scored highest in a weighted decision matrix across 11 criteria, ahead of hex-shell and linear-folding panels, mostly on adjustability.</p>
 <p class="mute" style="font-size:15.5px;margin:0">The PDR already flagged two concerns: many actuators means many electrical failure points, and repeated folding wears the hinges.</p></div>
-<div class="new"><div class="tag mono">Concept 2 · Critical to final design review</div><h3>Tunable membrane absorber</h3>
+<div class="new"><div class="tag mono">Concept 2, Critical to final design review</div><h3>Tunable membrane absorber</h3>
 <p class="mute" style="font-size:15.5px">A membrane over a sealed air cavity acts like a mass on a spring. Changing the cavity depth tunes it to the dominant noise frequency. One moving axis replaces a lattice of folding panels, and the actuators sit outside the cavity where they can be replaced.</p>
 <p class="mute" style="font-size:15.5px;margin:0">It also targets the 60–200 Hz band that thin foam panels handle poorly.</p></div>
 </div></div></section>
@@ -225,7 +226,7 @@ svg .ac{fill:var(--accent)}
 <div>
 <p>The membrane and the sealed air behind it form an acoustic spring. When sound at the right frequency hits the membrane, it resonates and dissipates the energy. A deeper cavity tunes the absorber lower, a shallower one tunes it higher.</p>
 <p>A microphone finds the loudest frequency in the room, and the controller moves a mounting plate to the matching depth. The controller is a finite state machine: initialize, sample, identify frequency, calculate depth, adjust, hold, and fault handling.</p>
-<div class="eq" role="img" aria-label="Resonant frequency f0 equals one over two pi times the square root of gamma P0 over membrane surface density times cavity depth">f₀ = 1/(2π) · √( γP₀ / (mₛ · d) )</div>
+<div class="eq" role="img" aria-label="Resonant frequency f0 equals one over two pi times the square root of gamma P0 over membrane surface density times cavity depth">f₀ = 1/(2π), √( γP₀ / (mₛ, d) )</div>
 <p class="mute" style="font-size:15px;margin:0">γ is the ratio of specific heats of air, P₀ is ambient pressure, mₛ is the membrane's mass per area, and d is the cavity depth.</p>
 </div>
 <figure class="fig" style="margin:0">
@@ -263,7 +264,7 @@ svg .ac{fill:var(--accent)}
 </div></section>
 
 <section id="verification"><div class="wrap">
-<div class="sh"><h2>Verification</h2><span class="mono mute">Feasibility prototype · May 2026</span></div>
+<div class="sh"><h2>Verification</h2><span class="mono mute">Feasibility prototype, May 2026</span></div>
 <div class="tests">
 <div class="test"><span class="mono mute">Actuator and electronics</span><div class="num">60–250<small>Hz</small></div><p>Frequency sweep. The controller smoothed noisy readings, and the actuators moved smoothly in both directions across the full height range.</p></div>
 <div class="test"><span class="mono mute">Pressure equalization</span><div class="num">4.49<small>s</small></div><p>Average over five tests, each shifting the chamber depth three inches. The prototype used a small seal gap. The flight design uses a 13 mm orifice.</p></div>
@@ -322,14 +323,14 @@ svg .ac{fill:var(--accent)}
 <div class="group">
 <h3>Final Design Review <span class="mono mute">Report</span></h3>
 <div class="files">
-<a class="file" href="files/Final_Design_Review.pdf" target="_blank" rel="noopener"><img src="images/thumb-fdr.jpg" alt="Cover page of the MASS Final Design Review report" width="640" height="829" loading="lazy"><span class="meta"><span class="mono mute">PDF · 139 pages · 8.7 MB</span><b>Final Design Review report</b><span class="mono go">Open PDF →</span></span></a>
+<a class="file" href="files/Final_Design_Review.pdf" target="_blank" rel="noopener"><img src="images/thumb-fdr.jpg" alt="Cover page of the MASS Final Design Review report" width="640" height="829" loading="lazy"><span class="meta"><span class="mono mute">PDF, 139 pages, 8.7 MB</span><b>Final Design Review report</b><span class="mono go">Open PDF</span></span></a>
 </div>
 </div>
 
 <div class="group">
-<h3>Senior Project Expo <span class="mono" style="color:var(--accent)">1st place · presentation poster</span></h3>
+<h3>Senior Project Expo <span class="mono" style="color:var(--accent-ink)">1st place, presentation poster</span></h3>
 <div class="slots two">
-<a class="featured" href="files/Expo_Poster.pdf" target="_blank" rel="noopener"><img src="images/expo-poster.jpg" alt="The MASS project poster that won first place at the Senior Project Expo" width="2000" height="1500" loading="lazy"><span class="cap mono">1st place poster · Open PDF →</span></a>
+<a class="featured" href="files/Expo_Poster.pdf" target="_blank" rel="noopener"><img src="images/expo-poster.jpg" alt="The MASS project poster that won first place at the Senior Project Expo" width="2000" height="1500" loading="lazy"><span class="cap mono">1st place poster, Open PDF</span></a>
 <a class="featured exp" href="images/expo-team.jpg" target="_blank" rel="noopener"><img src="images/expo-team.jpg" alt="The MASS team in front of their prototype and poster at the Senior Project Expo" width="1400" height="1050" loading="lazy" style="object-fit:cover"><span class="cap mono">With the prototype at the Expo</span></a>
 <div class="slot photo"><span class="mono">Expo photo</span><span class="mono">To be added</span></div>
 <div class="slot photo"><span class="mono">Expo photo</span><span class="mono">To be added</span></div>
@@ -345,14 +346,14 @@ svg .ac{fill:var(--accent)}
 </div>
 <figure style="margin:0 0 16px;max-width:640px"><img src="images/hulc-finalists.jpg" alt="NASA announcement of the 2026 Human Lander Challenge finalists, including the MASS team, beside a photo of the team at an ice cream parlor" width="1400" height="836" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid var(--line)"><figcaption style="margin-top:8px;color:var(--mute);font-size:14px">Named a 2026 Human Lander Challenge finalist</figcaption></figure>
 <div class="files">
-<a class="file" href="files/NASA_Technical_Paper.pdf" target="_blank" rel="noopener"><img src="images/thumb-paper.jpg" alt="Title page of the 2026 Human Lander Challenge technical paper" width="640" height="829" loading="lazy"><span class="meta"><span class="mono mute">PDF · 23 pages · 1.5 MB</span><b>Technical paper</b><span class="mono go">Open PDF →</span></span></a>
-<a class="file" href="files/NASA_HuLC_Slides.pdf" target="_blank" rel="noopener"><img src="images/thumb-slides.jpg" alt="Title slide of the MASS competition presentation" width="800" height="450" loading="lazy"><span class="meta"><span class="mono mute">PDF · 39 slides · 6.0 MB</span><b>Slide show</b><span class="mono go">Open PDF →</span></span></a>
+<a class="file" href="files/NASA_Technical_Paper.pdf" target="_blank" rel="noopener"><img src="images/thumb-paper.jpg" alt="Title page of the 2026 Human Lander Challenge technical paper" width="640" height="829" loading="lazy"><span class="meta"><span class="mono mute">PDF, 23 pages, 1.5 MB</span><b>Technical paper</b><span class="mono go">Open PDF</span></span></a>
+<a class="file" href="files/NASA_HuLC_Slides.pdf" target="_blank" rel="noopener"><img src="images/thumb-slides.jpg" alt="Title slide of the MASS competition presentation" width="800" height="450" loading="lazy"><span class="meta"><span class="mono mute">PDF, 39 slides, 6.0 MB</span><b>Slide show</b><span class="mono go">Open PDF</span></span></a>
 <div class="slot"><span class="mono">PDF or image</span><b>Competition poster</b><span class="mono">File to be added</span></div>
 </div>
 </div>
 </div></section>
 
-<footer class="foot"><div class="wrap"><div class="row mono"><a href="index.html">← Back to portfolio</a><span>MASS · Cal Poly SLO · 2026</span></div></div></footer>
+<footer class="foot"><div class="wrap"><div class="row mono"><a href="index.html">← Back to portfolio</a><span>MASS, Cal Poly SLO, 2026</span></div></div></footer>
 
 <script>
 var root=document.documentElement;

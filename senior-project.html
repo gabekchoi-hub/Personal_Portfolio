@@ -177,7 +177,7 @@ svg .ac{fill:var(--accent)}
 </ul></div>
 <div><div class="q mono">Winter, Redesign and plan</div><h3>Pivot to a tuned absorber</h3>
 <ul>
-<li><b>Redesign</b>Further analysis found issues with the PDR concept. With sponsor support, the team changed direction</li>
+<li><b>Redesign</b>More math showed the folding panels would need to be about a meter long to absorb our lowest frequencies. With sponsor support, the team changed direction</li>
 <li><b>CDR, Feb 11</b>CAD, acoustic calculations, manufacturing plan, drawings, hazard checklist, FMEA, budget</li>
 <li><b>NASA proposal, Mar 4</b>Written report and video submitted to the Human Lander Challenge</li>
 </ul></div>
@@ -195,10 +195,11 @@ svg .ac{fill:var(--accent)}
 <div class="vs">
 <div><div class="tag mono">Concept 1, Preliminary design review</div><h3>Hinged foldable panels</h3>
 <p class="mute" style="font-size:15.5px">Rhombus tiles hinged on every side, filled with damping foam. Fold the panels one way for high frequencies and another way for low ones. It scored highest in a weighted decision matrix across 11 criteria, ahead of hex-shell and linear-folding panels, mostly on adjustability.</p>
-<p class="mute" style="font-size:15.5px;margin:0">The PDR already flagged two concerns: many actuators means many electrical failure points, and repeated folding wears the hinges.</p></div>
+<p class="mute" style="font-size:15.5px">The PDR already flagged two concerns: many actuators means many electrical failure points, and repeated folding wears the hinges.</p>
+<p class="mute" style="font-size:15.5px;margin:0">The bigger problem was size. A 60 Hz sound wave is about 5.7 m long, and a panel much smaller than the wave barely affects it. To absorb our lowest frequencies, the panels would have needed to be about a meter long.</p></div>
 <div class="new"><div class="tag mono">Concept 2, Critical to final design review</div><h3>Tunable membrane absorber</h3>
 <p class="mute" style="font-size:15.5px">A membrane over a sealed air cavity acts like a mass on a spring. Changing the cavity depth tunes it to the dominant noise frequency. One moving axis replaces a lattice of folding panels, and the actuators sit outside the cavity where they can be replaced.</p>
-<p class="mute" style="font-size:15.5px;margin:0">It also targets the 60–200 Hz band that thin foam panels handle poorly.</p></div>
+<p class="mute" style="font-size:15.5px;margin:0">It absorbs by resonance instead of by thickness, so it can reach the 60–200 Hz band without being a meter deep.</p></div>
 </div></div></section>
 
 <section id="design"><div class="wrap">
@@ -291,6 +292,7 @@ svg .ac{fill:var(--accent)}
 <li style="margin-bottom:10px">Modeled the absorber to hit 60–200 Hz and cut the maximum cavity depth from 0.305 m to 0.205 m while keeping the target frequency coverage.</li>
 <li>Co-authored and presented the NASA technical paper.</li>
 </ul>
+<p style="margin-top:20px"><b style="font-weight:500">What I’d change.</b> I would push for more testing. We never measured the noise reduction because we had no room that sounded like the lander, and building one wasn’t feasible. Next time I’d spend more time early on finding a way to test it, then run those tests.</p>
 </div>
 <div>
 <div class="chips"><i>Acoustic modeling</i><i>Actuators</i><i>Vibration testing</i><i>CAD</i><i>Technical writing</i><i>Design reviews</i></div>
